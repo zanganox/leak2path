@@ -3335,7 +3335,6 @@ def run_pipeline(
     )
 
     print("\n" + "=" * 68)
-    print(ASCII_LOGO)
     print(f" Leak2Path v{VERSION} — deterministic intelligence")
     print("=" * 68)
     print(f"[+] Target             : {target}")
