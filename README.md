@@ -1,8 +1,12 @@
 # Leak2Path
 
+![Leak2Path Logo](leak2path-logo.jpg)
+
 **De Stealer Logs y ULP a inteligencia estructurada de Attack Paths.**
 
 Leak2Path es un pipeline determinista escrito en Python para analizar archivos TXT de observaciones de credenciales (ULP, stealer logs, combolists, etc.), correlacionar identidades con servicios y generar hallazgos e hipótesis de rutas de ataque basados en evidencia.
+
+**Diferencial clave:** integración nativa con [tgrep](https://github.com/microsoft/tgrep) (motor de búsqueda por trigramas de Microsoft). Esto permite procesar datasets de varios GB de forma viable, algo que el motor Python puro no logra con la misma velocidad.
 
 No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva. Solo organiza observaciones en evidencia estructurada, correlaciones y hipótesis que requieren validación independiente.
 
@@ -20,7 +24,7 @@ No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva
 - Huellas HMAC de contraseñas (nunca se expone texto plano en salidas estructuradas)
 - Generación de `report.html` navegable (español o inglés)
 - Modo demo con corpus sintético integrado
-- Motores de búsqueda: Python nativo o `tgrep` opcional (recomendado para corpus grandes)
+- **Motor tgrep opcional** para corpus grandes (ver [TGREP.md](TGREP.md))
 
 ---
 
@@ -36,7 +40,7 @@ No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva
 ## Requisitos
 
 - Python 3.10 o superior
-- (Opcional) [tgrep](https://github.com/microsoft/tgrep) de Microsoft para búsquedas más rápidas en corpus grandes
+- **Recomendado para datasets grandes:** [tgrep](https://github.com/microsoft/tgrep) (ver instrucciones completas en [TGREP.md](TGREP.md))
 
 ---
 
@@ -67,8 +71,11 @@ Abre `demo-output/report.html` en un navegador.
 python leak2path.py --leak2path ejemplo.com \
   --input-dir /ruta/al/corpus \
   --output-dir /ruta/salida \
-  --language es
+  --language es \
+  --search-engine auto
 ```
+
+Para máximo rendimiento en corpus grandes, instala tgrep y consulta [TGREP.md](TGREP.md).
 
 ---
 
@@ -92,9 +99,11 @@ leak2path/
 ├── rules.py          # Catálogo de reglas
 ├── dashboard.py      # Generación de reportes HTML
 ├── README.md
+├── TGREP.md          # Guía completa de tgrep
 ├── LICENSE
 ├── SECURITY.md
-└── .gitignore
+├── .gitignore
+└── leak2path-logo.jpg
 ```
 
 ---
