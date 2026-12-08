@@ -43,14 +43,14 @@ cargo install --path tgrep-cli --locked
 ### 1. Búsqueda simple con motor Python (baseline)
 
 ```bash
-python leak2path.py --simple-search "intercorp.com.pe" \
+python leak2path.py --simple-search "ejemplo.com" \
   --input-dir "/ruta/al/corpus"
 ```
 
 ### 2. Búsqueda simple con tgrep nativo sin índice (recomendado para comparar velocidad)
 
 ```bash
-python leak2path.py --simple-search "intercorp.com.pe" \
+python leak2path.py --simple-search "ejemplo.com" \
   --simple-engine tgrep-text \
   --input-dir "/ruta/al/corpus"
 ```
