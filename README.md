@@ -113,6 +113,13 @@ leak2path/
 
 ---
 
+
+## Autor
+
+**Alexander Huamán** ([@zanganox](https://github.com/zanganox) · [LinkedIn](https://www.linkedin.com/in/alexanderhj))  
+Especialista Senior en ciberseguridad ofensiva.  
+Leak2Path es un proyecto de investigación independiente desarrollado en paralelo a su trabajo profesional.
+
 ## Licencia
 
 MIT License. Ver archivo `LICENSE`.
