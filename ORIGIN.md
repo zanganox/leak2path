@@ -4,7 +4,7 @@ Leak2Path nació de una observación simple pero poderosa:
 
 > «Más valioso que encontrar el oro, era conocer la ubicación de la mina.»
 
-Durante investigaciones de Threat Intelligence y operaciones de Red Team autorizadas, el autor (Alexander Huamán) se encontró con un volumen creciente de archivos ULP y stealer logs distribuidos principalmente a través de canales de Telegram. 
+Durante investigaciones de Threat Intelligence y operaciones de Red Team autorizadas, Alexander Huamán ([@zanganox](https://github.com/zanganox) · [LinkedIn](https://www.linkedin.com/in/alexanderhj)) se encontró con un volumen creciente de archivos ULP y stealer logs distribuidos principalmente a través de canales de Telegram. 
 
 Estos archivos contienen observaciones de credenciales (URL + identidad + contraseña), pero por sí solos son solo “pepitas”: datos dispersos, ruidosos y difíciles de convertir en inteligencia accionable.
 
@@ -35,3 +35,4 @@ Todo de forma local, reproducible y sin exponer contraseñas en texto plano en l
 - **Performance**: integración con tgrep para que el análisis de corpus grandes sea viable.
 
 Este repositorio es la materialización de ese proceso: de stealer logs a inteligencia estructurada para operaciones de Red Team autorizadas.
+igencia estructurada para operaciones de Red Team autorizadas.
