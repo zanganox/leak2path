@@ -10,7 +10,6 @@ Leak2Path es un pipeline determinista escrito en Python para analizar archivos T
 
 No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva. Solo organiza observaciones en evidencia estructurada, correlaciones y hipótesis que requieren validación independiente.
 
-
 ---
 
 ## Origen
@@ -113,6 +112,11 @@ leak2path/
 
 ---
 
+## Presentación
+
+La presentación original de la charla **Black Alpaca II 2026** está disponible en el repositorio de presentaciones:
+
+- [Black Alpaca 2026 – Leak2Path](https://github.com/zanganox/presentations)
 
 ## Autor
 
