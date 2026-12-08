@@ -1950,7 +1950,7 @@ def _graph_hostname(record: Dict[str, Any]) -> str:
         return ""
 
     # Some service keys may include a scope prefix, for example:
-    # third_party|bancaporinternet.interbank.pe/login
+    # third_party|crm.vendor.example/login
     if "|" in raw and "://" not in raw:
         prefix, remainder = raw.split("|", 1)
 
