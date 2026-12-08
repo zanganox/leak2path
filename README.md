@@ -1,14 +1,24 @@
 # Leak2Path
 
-![Leak2Path Logo](leak2path-logo.jpg)
+<img src="leak2path-logo-small.jpg" width="120" alt="Leak2Path logo">
 
 **De Stealer Logs y ULP a inteligencia estructurada de Attack Paths.**
 
 Leak2Path es un pipeline determinista escrito en Python para analizar archivos TXT de observaciones de credenciales (ULP, stealer logs, combolists, etc.), correlacionar identidades con servicios y generar hallazgos e hipótesis de rutas de ataque basados en evidencia.
 
-**Diferencial clave:** integración nativa con [tgrep](https://github.com/microsoft/tgrep) (motor de búsqueda por trigramas de Microsoft). Esto permite procesar datasets de varios GB de forma viable, algo que el motor Python puro no logra con la misma velocidad.
+**Diferencial clave:** integración nativa con [tgrep](https://github.com/microsoft/tgrep) (motor de búsqueda por trigramas de Microsoft). Soporta tanto el modo indexado como el modo full-text nativo (`tgrep-text`), que en pruebas reales sobre corpus de varios GB resultó significativamente más rápido.
 
 No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva. Solo organiza observaciones en evidencia estructurada, correlaciones y hipótesis que requieren validación independiente.
+
+
+---
+
+## Origen
+
+Leak2Path nació de la necesidad de convertir observaciones dispersas de stealer logs y ULP en inteligencia estructurada y reproducible para operaciones de Red Team autorizadas.  
+Más detalles en [ORIGIN.md](ORIGIN.md).
+
+---
 
 **Versión:** 5.4.1  
 **Lenguaje:** Python 3.10+ (solo librería estándar)
@@ -24,7 +34,7 @@ No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva
 - Huellas HMAC de contraseñas (nunca se expone texto plano en salidas estructuradas)
 - Generación de `report.html` navegable (español o inglés)
 - Modo demo con corpus sintético integrado
-- **Motor tgrep opcional** para corpus grandes (ver [TGREP.md](TGREP.md))
+- **Motor tgrep** (indexado o full-text) para corpus grandes — ver [TGREP.md](TGREP.md)
 
 ---
 
@@ -40,7 +50,7 @@ No valida credenciales, no confirma accesos ni autoriza ninguna acción ofensiva
 ## Requisitos
 
 - Python 3.10 o superior
-- **Recomendado para datasets grandes:** [tgrep](https://github.com/microsoft/tgrep) (ver instrucciones completas en [TGREP.md](TGREP.md))
+- **Recomendado para datasets grandes:** [tgrep](https://github.com/microsoft/tgrep) (ver [TGREP.md](TGREP.md))
 
 ---
 
@@ -57,13 +67,11 @@ python leak2path.py --help
 
 ## Inicio rápido
 
-### Demo sintética (recomendada)
+### Demo sintética
 
 ```bash
 python leak2path.py --demo --output-dir demo-output
 ```
-
-Abre `demo-output/report.html` en un navegador.
 
 ### Análisis de un corpus real (autorizado)
 
@@ -75,19 +83,15 @@ python leak2path.py --leak2path ejemplo.com \
   --search-engine auto
 ```
 
-Para máximo rendimiento en corpus grandes, instala tgrep y consulta [TGREP.md](TGREP.md).
+Para máximo rendimiento consulta [TGREP.md](TGREP.md).
 
 ---
 
 ## Uso responsable
 
-Este proyecto está destinado exclusivamente a:
+Este proyecto está destinado exclusivamente a investigación de Threat Intelligence autorizada y evaluaciones de seguridad defensivas con permiso explícito.
 
-- Investigación de Threat Intelligence autorizada
-- Evaluaciones de seguridad defensivas con permiso explícito
-- Análisis de datos que el operador tenga derecho legal a procesar
-
-**Nunca** subas a este repositorio (ni a ningún sitio público) corpus reales, evidencias originales, reportes generados a partir de datos sensibles ni claves HMAC.
+**Nunca** subas a este repositorio corpus reales, evidencias originales, reportes generados a partir de datos sensibles ni claves HMAC.
 
 ---
 
@@ -95,15 +99,16 @@ Este proyecto está destinado exclusivamente a:
 
 ```text
 leak2path/
-├── leak2path.py      # Pipeline principal
-├── rules.py          # Catálogo de reglas
-├── dashboard.py      # Generación de reportes HTML
+├── leak2path.py
+├── rules.py
+├── dashboard.py
 ├── README.md
-├── TGREP.md          # Guía completa de tgrep
+├── TGREP.md
 ├── LICENSE
 ├── SECURITY.md
 ├── .gitignore
-└── leak2path-logo.jpg
+├── leak2path-logo.jpg          # versión grande
+└── leak2path-logo-small.jpg    # versión para README
 ```
 
 ---
@@ -116,4 +121,4 @@ MIT License. Ver archivo `LICENSE`.
 
 ## Seguridad
 
-Consulta `SECURITY.md` para el proceso de reporte de vulnerabilidades y manejo de datos sensibles.
+Consulta `SECURITY.md`.
