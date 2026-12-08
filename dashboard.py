@@ -3058,6 +3058,25 @@ def write_dashboard(
 
     header = f"""
 <header id="report-summary">
+  
+<svg width="72" height="72" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="float:left;margin-right:16px;margin-bottom:8px">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="50" r="5" fill="url(#g)"/>
+  <circle cx="32" cy="38" r="5" fill="url(#g)"/>
+  <circle cx="32" cy="62" r="5" fill="url(#g)"/>
+  <circle cx="48" cy="50" r="5" fill="url(#g)"/>
+  <circle cx="64" cy="50" r="5" fill="url(#g)"/>
+  <path d="M18 50 L32 38 L48 50 L32 62 Z" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <path d="M48 50 L64 50" stroke="url(#g)" stroke-width="3"/>
+  <polygon points="64,44 74,50 64,56" fill="url(#g)"/>
+  <path d="M70 30 L85 35 L85 65 L70 70 L55 65 L55 35 Z" fill="none" stroke="url(#g)" stroke-width="3"/>
+</svg>
+
   <div class="eyebrow">{_e(ui["eyebrow"])} · V{_e(VERSION)}</div>
   <h1>Leak2Path</h1>
   <b>{_e(summary.get("target", ""))}</b>
@@ -3065,6 +3084,7 @@ def write_dashboard(
   <small>{_e(ui["generated"])}: {_e(summary.get("generated_at", ""))}
     · {_e(ui["search"])}: {_e(summary.get("search_engine", ""))}
   </small>
+  <div style="clear:both"></div>
 </header>
 """
 
