@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.python-version
+.venv/
+venv/
+env/
+ENV/
+
+# Secretos y claves
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+password_hmac_key.bin
+password_hmac_key.*
+secrets/
+private/
+
+# Datos sensibles y corpus
+corpus/
+corpora/
+data/private/
+datasets/
+stealer-logs/
+ulp/
+ulps/
+evidence/
+sensitive-data/
+*.txt
+!demo*.txt
+
+# Salidas generadas
+demo-output/
+output/
+outputs/
+reports/
+report.html
+manifest.json
+*_results_*/
+*_results_*
+*_unique.txt
+leak2path_simple_search_*.txt
+
+# Índices tgrep
+.tgrep-index/
+tgrep-index/
+index-cache/
+.cache/
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+test-results/
+
+# IDEs y sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
