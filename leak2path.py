@@ -34,6 +34,17 @@ from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Set,
 from urllib.parse import urlsplit
 
 VERSION = "5.4.1"
+
+
+ASCII_LOGO = r"""
+ ██╗     ███████╗ █████╗ ██╗  ██╗██████╗ ██████╗  █████╗ ████████╗██╗  ██╗
+ ██║     ██╔════╝██╔══██╗██║ ██╔╝╚════██╗██╔══██╗██╔══██╗╚══██╔══╝██║  ██║
+ ██║     █████╗  ███████║█████╔╝  █████╔╝██████╔╝███████║   ██║   ███████║
+ ██║     ██╔══╝  ██╔══██║██╔═██╗ ██╔═══╝ ██╔═══╝ ██╔══██║   ██║   ██╔══██║
+ ███████╗███████╗██║  ██║██║  ██╗███████╗██║     ██║  ██║   ██║   ██║  ██║
+ ╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝
+"""
+
 REPORT_LANGUAGE = "es"
 
 # Valores portables para distribuir el proyecto en GitHub.
@@ -3324,6 +3335,7 @@ def run_pipeline(
     )
 
     print("\n" + "=" * 68)
+    print(ASCII_LOGO)
     print(f" Leak2Path v{VERSION} — deterministic intelligence")
     print("=" * 68)
     print(f"[+] Target             : {target}")
@@ -4748,6 +4760,7 @@ def run_pipeline(
         "changed_keys": changed_keys,
     }
 
+    print(ASCII_LOGO)
     print("\n[+] Leak2Path v5.4.1 - inventory")
     print(f"[+] TXT files : {len(files)}")
     print(f"[+] Added     : {len(added)}")
